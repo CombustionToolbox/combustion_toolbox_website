@@ -4,7 +4,7 @@
 
 Chapman–Jouguet (CJ) detonation waves are computed by solving the Rankine–Hugoniot relations across a planar detonation front in a reactive gas mixture. As illustrated in {numref}`fig_sketch_normal_detonation`, a detonation wave consists of a leading shock followed by a tightly coupled reaction zone, in which the gas is compressed, heated, and chemically transformed.
 
-:::{figure} /_static/img/sketch_normal_detonation.svg
+:::{figure} /_static/img/sketch_normal_detonation.*
 :name: fig_sketch_normal_detonation
 :width: 400px
 :align: center
@@ -16,7 +16,7 @@ The upstream state is characterized by the velocity $u_1$, temperature $T_1$, pr
 
 The Chapman–Jouguet condition imposes that the flow becomes sonic relative to the detonation front immediately behind the wave, i.e., $u_2 = a_2$. This condition selects the unique point where the Rayleigh line is tangent to the equilibrium Hugoniot curve (see {numref}`fig_sketch_diagram_detonation`), defining the minimum velocity for a self-sustaining detonation in chemical equilibrium.
 
-:::{figure} /_static/img/sketch_diagram_detonation.svg
+:::{figure} /_static/img/sketch_diagram_detonation.*
 :name: fig_sketch_diagram_detonation
 :width: 550px
 :align: center
@@ -85,7 +85,7 @@ report(solver, mixArray1, mixArray2);
 
 This script generates two diagnostic figures: one for the species molar fractions in the detonation products as a function of equivalence ratio, and another for the thermodynamic and flow properties across the wave.
 
-:::{figure} /_static/img/detonation_waves_1_fig1.svg
+:::{figure} /_static/img/detonation_waves_1_fig1.*
 :name: fig:molar_fraction_normal_detonation
 :width: 1000px
 :align: center
@@ -93,27 +93,10 @@ This script generates two diagnostic figures: one for the species molar fraction
 Molar fraction of chemical species downstream of a Chapman–Jouguet detonation in methane–air mixtures as a function of equivalence ratio $\phi$, at $T_1 = 300$ K and $p_1 = 1$ bar.
 :::
 
-:::{figure} /_static/img/detonation_waves_1_fig2.svg
+:::{figure} /_static/img/detonation_waves_1_fig2.*
 :name: fig:properties_normal_detonation
 :width: 1000px
 :align: center
 
 Thermodynamic and flow properties downstream of a Chapman–Jouguet detonation in methane–air mixtures as a function of equivalence ratio $\phi$, at $T_1 = 300$ K and $p_1 = 1$ bar.
 :::
-
-
-```{only} latex
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.9\textwidth]{_static/img/detonation_waves_1_fig1.pdf}
-    \caption{Molar fraction of chemical species downstream of a Chapman–Jouguet detonation in methane–air mixtures as a function of equivalence ratio $\phi$, at $T_1 = 300$ K and $p_1 = 1$ bar.}
-    \label{fig:molar_fraction_normal_detonation}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.9\textwidth]{_static/img/detonation_waves_1_fig2.pdf}
-    \caption{Thermodynamic and flow properties downstream of a Chapman–Jouguet detonation in methane–air mixtures as a function of equivalence ratio $\phi$, at $T_1 = 300$ K and $p_1 = 1$ bar.}
-    \label{fig:properties_normal_detonation}
-\end{figure}
-```

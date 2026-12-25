@@ -68,7 +68,7 @@ extensions = [
     # "sphinxext.opengraph",
     # "sphinx_inline_tabs",
     'sphinxcontrib.bibtex',    # support for bibtex
-    'smartfigure',             # custom directive for smart figures
+    'latex_layout',            # compact validation tables for the manual
 ]
 
 myst_enable_extensions = [
@@ -83,10 +83,6 @@ myst_substitutions = {
     'copyright': 'Copyright © 2022-2026',
     'project': project,
     'affiliation': 'Grupo de Mecánica de Fluidos, Universidad Carlos III, Av. Universidad 30, 28911, Leganés, Spain',
-}
-
-myst_directives_aliases = {
-    "smartfigure": "figure"  # treat smartfigure like figure for MyST cross-ref and numbering
 }
 
 # Other settings
@@ -329,37 +325,9 @@ pygments_dark_style = "material"
 # LaTeX configuration
 ####################################################################################
 
-FLAG_UPDATE_SVG = False
-
-# Set the directory where the SVG files are located
-dir_path = '_static/img/'
-
-# Traverse the directory tree recursively and find all SVG files
-if FLAG_UPDATE_SVG:
-    import cairosvg
-
-    for root, dirs, files in os.walk(dir_path):
-        for file in files:
-            if file.endswith('.svg'):
-                # Generate the name of the corresponding PDF file
-                pdf_file = os.path.splitext(os.path.join(root, file))[0] + '.pdf'
-                # Convert the SVG file to PDF using CairoSVG
-                cairosvg.svg2pdf(url=os.path.join(root, file), write_to=pdf_file)
-
 # Set compiler
 latex_engine = 'pdflatex'
 latex_use_xindy = False
-
-# The paper size ('letter' or 'a4').
-latex_paper_size = 'a4'
-
-# The font size ('10pt', '11pt' or '12pt').
-latex_font_size = '10pt'
-
-# latex_additional_files = [
-#     '_static/latex-note.png',
-#     '_static/latex-warning.png',
-# ]
 
 # Grouping the document tree into LaTeX files. List of tuples
 # (source start file, target name, title, author, document class [howto/manual]).
@@ -381,19 +349,48 @@ latex_domain_indices = False
 # LaTeX preamble
 
 _PREAMBLE = r"""
-\usepackage[]{geometry}
-\geometry{bindingoffset=0.45in,textheight=7.25in,hdivide={0.5in,*,0.75in},vdivide={1in,7.25in,1in},papersize={7.5in,9.25in}}
-\usepackage{amsmath}
-\usepackage[breaklinks]{hyperref}
-\usepackage{graphicx}
-\graphicspath{{_static/img/}{_static/img/cuadra2022/}}
-\usepackage[english]{babel}
-\renewcommand{\bibname}{References}
+\geometry{bindingoffset=0.45in,hdivide={0.5in,*,0.75in},vmargin=1in,papersize={7.5in,9.25in}}
+\hypersetup{breaklinks=true}
+% Keep the chapter heading compact and let the next chapter use either page.
+\titleformat{\chapter}[display]{\sffamily\bfseries\filleft}
+  {\normalsize\MakeUppercase{\chaptername} \thechapter}{0.5em}
+  {\titlerule\vspace{0.6em}\Large\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{16pt}
+\setlength{\intextsep}{6pt plus 2pt minus 1pt}
+\usepackage{caption}
+\captionsetup[figure]{font=small,skip=4pt}
+\clubpenalty=5000
+\widowpenalty=5000
+% Keep short example and parameter labels with their first lines.
+\usepackage{needspace}
+\AddToHook{env/sphinxadmonition/before}{\Needspace{6\baselineskip}}
+\AddToHook{env/description/before}{\Needspace{3\baselineskip}}
+\AddToHook{env/sphinxthebibliography/begin}{\small}
+% Include sections in the otherwise sparse contents page.
+\AddToHook{cmd/sphinxtableofcontentshook/after}{\setcounter{tocdepth}{1}\small}
+\addto\captionsenglish{\renewcommand{\bibname}{References}}
+% Reserve space for captions below portrait figures in the Sphinx manual.
+\makeatletter
+\AtBeginDocument{\spx@image@maxheight=0.76\textheight}
+\makeatother
+% Wrap qualified MATLAB names at package boundaries in the two-column index.
+\ExplSyntaxOn
+\newcommand{\ctindexname}[1]{
+  \tl_set:Nn \l_tmpa_tl {#1}
+  \tl_replace_all:Nnn \l_tmpa_tl {.} {.\allowbreak}
+  \tl_use:N \l_tmpa_tl
+}
+\ExplSyntaxOff
+\renewcommand{\sphinxstyleindexentry}[1]{\texttt{\ctindexname{#1}}}
+\renewcommand{\sphinxstyleindexextra}[1]{ (\emph{\ctindexname{#1}})}
 """
 
 latex_elements = {
     'preamble': _PREAMBLE,
+    'extraclassoptions': 'openany',
+    'sphinxsetup': 'verbatimforcewraps=true',
+    'figure_align': 'H',
+    'printindex': r'\begingroup\footnotesize\raggedright\printindex\endgroup',
     'releasename': 'Release',
-    'title': r'Combustion Toolbox',
-#    'pointsize':'12pt', # uncomment for 12pt version
+    'title': project,
 }

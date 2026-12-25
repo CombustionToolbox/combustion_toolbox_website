@@ -86,14 +86,15 @@ The output arrays correspond to the following stations:
 
 For parametric studies, the `report` method generates summary plots of composition, thermodynamic properties, and performance quantities. For instance, from the exit state we can extract the nozzle-exit molar fractions, temperature, pressure, velocity, and specific impulse as a function of equivalence ratio:
 
-:::{figure} /_static/img/run_validation_ROCKET_CEA_17_molar.svg
+:::{figure} /_static/img/run_validation_ROCKET_CEA_17_molar.*
 :name: fig_rocket_iac_molar
 :width: 1000px
 :align: center
 
 Variation of the nozzle-exit molar fractions as a function of equivalence ratio for a LH$_2$/LOX mixture using the IAC model.
+:::
 
-:::{figure} /_static/img/run_validation_ROCKET_CEA_17_properties.svg
+:::{figure} /_static/img/run_validation_ROCKET_CEA_17_properties.*
 :name: fig_rocket_iac_properties
 :width: 1000px
 :align: center

@@ -6,6 +6,7 @@ The source code of Combustion Toolbox is in its own [repository](https://github.
 
 ## Getting started
 ```terminal
+git submodule update --init --recursive
 pip install -r docs/requirements.txt
 ```
 
@@ -15,7 +16,10 @@ pip install sphinx-autobuild
 sphinx-autobuild docs/source docs/build/html
 ```
 
-To compile the LaTeX files locally go to docs folders and run
+To build the PDF manual locally, install a TeX distribution with pdfLaTeX and latexmk, then run from the repository root
+
 ```terminal
-make.bat latex
+make -C docs latexpdf
 ```
+
+The manual is written to `docs/build/latex/combustiontoolbox.pdf`. For figures shared between HTML and PDF, keep matching SVG and PDF files under `docs/source/_static/img` and use `/_static/img/name.*` in the figure directive. Sphinx selects the appropriate format for each builder.
