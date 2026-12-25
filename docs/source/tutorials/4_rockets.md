@@ -8,7 +8,7 @@ This section introduces the `CT-ROCKET` module for computing the performance of 
 - **Throat** (t), the location of minimum area $A_t$ where the flow becomes sonic.
 - **Diverging nozzle** section (t-e), with increasing area $A(x)$, which enables supersonic expansion and thrust generation.
 
-:::{figure} /_static/img/sketch_rocket.svg
+:::{figure} /_static/img/sketch_rocket.*
 :name: fig_sketch_rocket
 :width: 600px
 :align: center

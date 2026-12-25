@@ -102,14 +102,26 @@ The returned arrays correspond to:
 - `mixArray3`: throat state,
 - `mixArray4`: nozzle exit state.
 
-In the same fashion as the IAC example, the `report` method generates summary plots of composition, thermodynamic properties, and performance quantities. For instance, the following movie shows the variation of the nozzle-exit molar fractions as a function of equivalence ratio for a **RP-1/LOX**  mixture using the FAC model, parametrized by the nozzle expansion ratio $A_e/A_t$:
+As in the IAC example, the `report` method plots composition, thermodynamic properties, and performance quantities.
+
+::::{only} html
+The animation shows how the nozzle-exit molar fractions vary with equivalence ratio for RP-1/LOX at different nozzle expansion ratios $A_e/A_t$.
 
 :::{figure} /_static/gif/validation_rocket.gif
 :name: fig_rocket_fac_validation
 :width: 720px
 :align: center
 
-Representative comparison of nozzle-exit properties computed with the FAC model and NASA CEA for RP-1/LOX liquid-bipropellant rocket calculations.
+Comparison of nozzle-exit molar fractions from the FAC model and NASA CEA for RP-1/LOX.
 :::
+::::
+
+::::{only} latex
+:::{figure} /_static/img/run_validation_ROCKET_CEA_8_molar.pdf
+:align: center
+
+Nozzle-exit molar fractions for RP-1/LOX at $A_e/A_t = 1.8$. Lines show the FAC calculation and symbols show NASA CEA results.
+:::
+::::
 
 The broader [**Rocket calculations** section of the validations page](../../validations.md#rocket-calculations) also includes LH$_2$/LOX, LCH$_4$/LOX, and MMH/N$_2$O$_4$ cases.

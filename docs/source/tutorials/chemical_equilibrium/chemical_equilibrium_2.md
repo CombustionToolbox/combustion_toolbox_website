@@ -114,7 +114,7 @@ TOTAL                1.0000e+00
 
 Two plots should also appear, illustrating the equilibrium composition of the system as a function of the equivalence ratio $\phi$, and various properties (temperature, pressure, density, enthalpy, internal energy, Gibbs free energy, entropy, and adiabatic index) of the products as a function of $\phi$.
 
-:::{figure} /_static/img/chemical_equilibrium_2_fig1.svg
+:::{figure} /_static/img/chemical_equilibrium_2_fig1.*
 :name: fig_chemical_equilibrium_2_fig1
 :width: 1000px
 :align: center
@@ -123,7 +123,7 @@ Variation of molar fraction for an HP transformation in lean-to-rich acetylene (
 :::
 
 
-:::{figure} /_static/img/chemical_equilibrium_2_fig2.svg
+:::{figure} /_static/img/chemical_equilibrium_2_fig2.*
 :name: fig_chemical_equilibrium_2_fig2
 :width: 1000px
 :align: center
@@ -131,14 +131,6 @@ Variation of molar fraction for an HP transformation in lean-to-rich acetylene (
 Variation of thermodynamic properties for an HP transformation in lean-to-rich acetylene ($\text{C}_2\text{H}_2$)-ideal air mixtures at standard conditions ($T_1 = 300$ K, $p_1 = 1$ bar).
 :::
 
-```{only} latex
-\begin{figure}
-    \centering
-    \includegraphics[width=0.9\textwidth]{_static/img/chemical_equilibrium_2_fig2.pdf}
-    \caption{Variation of thermodynamic properties for an HP transformation in lean-to-rich acetylene ($\text{C}_2\text{H}_2$)-ideal air mixtures at standard conditions ($T_1 = 300$ K, $p_1 = 1$ bar).}
-    \label{fig_chemical_equilibrium_2_fig2}
-\end{figure}
-```
 
 
 Combustion Toolbox performs the calculations from the last case to the first one.
