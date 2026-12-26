@@ -4,7 +4,7 @@ In this section, you will find the documentation of the shock–turbulence inter
 
 The module supports vortical, entropic, and acoustic disturbances, as well as fully compressible turbulent fields, under the assumptions of linear perturbations, inviscid flow, and thermochemical equilibrium across a thin relaxation layer. The formulation is based on our recent work:
 
-> _Cuadra, A. Williams, C. T., Di Renzo, M., Vera, M., & Huete, C. (2026). The role of compressibility and vibrational excitation in hypersonic shock-turbulence interactions. Journal of Fluid Mechanics, 1032, A13. [doi:10.1017/jfm.2026.11356](https://doi.org/10.1017/jfm.2026.11355)._
+> _Cuadra, A., Williams, C., Di Renzo, M., & Huete, C. (2026). The role of compressibility and vibrational excitation in hypersonic shock-turbulence interactions. Journal of Fluid Mechanics, 1032, A13. [doi:10.1017/jfm.2026.11355](https://doi.org/10.1017/jfm.2026.11355)._
 
 ## ShockTurbulenceSolver
 

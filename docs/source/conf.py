@@ -90,6 +90,10 @@ myst_heading_anchors = 4
 bibtex_bibfiles = ['refs.bib']
 bibtex_reference_style = 'author_year'
 
+# Docutils 0.18.1 omits the opening citation-list div when the first child
+# is a citation. An empty reStructuredText comment keeps the list balanced (#147).
+bibtex_bibliography_header = '..'
+
 default_role = 'obj'
 numfig = True
 highlight_language = 'matlab'
@@ -190,7 +194,10 @@ templates_path = ['_templates']
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
 # This pattern also affects html_static_path and html_extra_path.
-exclude_patterns = ['build', 'Thumbs.db', '.DS_Store', '_static']
+exclude_patterns = [
+    'build', 'Thumbs.db', '.DS_Store', '_static',
+    'tutorials/chemical_equilibrium/chemical_equilibrium_draft.md',
+]
 
 # -- Options for HTML output -------------------------------------------------
 

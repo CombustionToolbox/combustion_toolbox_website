@@ -22,8 +22,8 @@ The chemical composition of detonation products is computed at equilibrium using
     :nowrap:
 
     \begin{align}
-    \rho_1 u_1 &= \rho_2 u_2, \\\\
-    p_1 + \rho_1 u_1^2 &= p_2 + \rho_2 u_2^2, \\\\
+    \rho_1 u_1 &= \rho_2 u_2, \\
+    p_1 + \rho_1 u_1^2 &= p_2 + \rho_2 u_2^2, \\
     h_1 + \frac{u_1^2}{2} &= h_2 + \frac{u_2^2}{2},
     \end{align}
 ```
@@ -38,5 +38,4 @@ Whether for theoretical analysis, propulsion applications, or detonation structu
     :titlesonly:
 
 detonation_waves/detonation_waves_1
-``` 
-
+```
