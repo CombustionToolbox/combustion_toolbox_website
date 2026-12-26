@@ -12,10 +12,10 @@ The solver handles a variety of canonical shock problems, including:
 * `SHOCK_OBLIQUE_R` – Oblique incident and reflected states.
 * `SHOCK_POLAR` – Shock polar diagrams (incident states).
 * `SHOCK_POLAR_R` – Shock polar diagrams including reflected states.
-* `SHOCK_POLAR_LIMITRR` – Shock polar diagrams in the limit of regular reflection  
-* `SHOCK_PRANDTL_MEYER` – Prandtl-Meyer expansion wave
+* `SHOCK_POLAR_LIMITRR` – Shock polar diagrams in the limit of regular reflection.
+* `SHOCK_PRANDTL_MEYER` – Prandtl–Meyer expansion wave.
 
-These cases can be solved using different formulations, depending on the available data (e.g., upstream Mach number, upstream velocity, deflection angle, or wave angle). For chemically reacting mixtures, the solver can seamlessly interface with the [CT-EQUIL module](./1_chemical_equilibrium.md) to compute thermodynamic state consistent with the chosen caloric model (calorically perfect, thermally perfect, or calorically imperfect gas).
+These cases can be solved using different formulations, depending on the available data (e.g., upstream Mach number, upstream velocity, deflection angle, or wave angle). For chemically reacting mixtures, the solver can seamlessly interface with the [CT-EQUIL module](./1_chemical_equilibrium.md) to compute a thermodynamic state consistent with the chosen caloric model (calorically perfect, thermally perfect, or calorically imperfect gas).
 
 The governing jump conditions for a steady, one-dimensional shock wave are:
 
@@ -38,7 +38,7 @@ Whether for shock-tube modeling, high-enthalpy flows, or oblique shock analysis 
     :caption: Contents
     :maxdepth: 1
     :titlesonly:
-    
+
 shock_waves/shock_waves_1
 shock_waves/shock_waves_2
 ```
