@@ -90,6 +90,10 @@ myst_heading_anchors = 4
 bibtex_bibfiles = ['refs.bib']
 bibtex_reference_style = 'author_year'
 
+# Docutils 0.18.1 omits the opening citation-list div when the first child
+# is a citation. An empty reStructuredText comment keeps the list balanced (#147).
+bibtex_bibliography_header = '..'
+
 default_role = 'obj'
 numfig = True
 highlight_language = 'matlab'
